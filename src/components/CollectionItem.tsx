@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/context/LanguageContext'
 import { urlFor } from '@/sanity/image'
@@ -7,6 +8,18 @@ import type { Collection } from '@/sanity/queries'
 
 export default function CollectionItem({ collection }: { collection: Collection }) {
   const { lang } = useLanguage()
+  const [tapped, setTapped] = useState(false)
+
+  // Devices without hover (touch) get a tap-to-show/hide toggle instead —
+  // tapping the image previews the overlay without navigating; tap the
+  // title below the image to actually open the collection.
+  function handleFrameClick(e: React.MouseEvent) {
+    const noHover = window.matchMedia('(hover: hover)').matches === false
+    if (noHover) {
+      e.preventDefault()
+      setTapped((prev) => !prev)
+    }
+  }
 
   const title =
     lang === 'en' && collection.title_en ? collection.title_en : collection.title_pl
@@ -22,9 +35,9 @@ export default function CollectionItem({ collection }: { collection: Collection 
 
   return (
     <Link href={`/${collection.slug}`} className="block group">
-      <article className="collection-item">
+      <article className={`collection-item${tapped ? ' collection-item--active' : ''}`}>
         {/* Square image frame */}
-        <div className="relative overflow-hidden aspect-square">
+        <div className="relative overflow-hidden aspect-square" onClick={handleFrameClick}>
           <div className="collection-item__img-wrap">
             {imageUrl ? (
               <img
