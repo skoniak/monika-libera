@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="content-container flex items-baseline justify-between gap-2 py-5">
         <span className="font-sans text-xs" style={{ opacity: 0.5 }}>
           © 2025 Monika Libera
-          {version && ` · build #${version.build} · ${version.date}`}
+          {version && <span style={{color:'var(--bg)',fontSize:'0.4rem'}}>{` build #${version.build} · ${version.date}`}</span>}
         </span>
 
         <a
