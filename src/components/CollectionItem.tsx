@@ -48,8 +48,8 @@ export default function CollectionItem({ collection }: { collection: Collection 
 
             {description && (
               <p
-                className="collection-item__overlay-desc font-sans text-xs leading-relaxed text-center"
-                style={{ color: 'var(--text)', maxWidth: '22ch' }}
+                className="collection-item__overlay-desc font-sans text-xs leading-relaxed text-justify"
+                style={{ color: 'var(--text)' }}
               >
                 {description}
               </p>
