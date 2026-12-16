@@ -1,7 +1,7 @@
 # Monika Libera — portfolio fotografki
 
 ## Stos
-Next.js 15 (App Router, TypeScript, Tailwind CSS) + Sanity CMS + Cloudflare Pages
+Next.js 15 (App Router, TypeScript, Tailwind CSS) + Sanity CMS, hostowane na własnym serwerze
 
 ## Referencja wizualna
 latoyarubyfrazier.com/artworks/ — biały czysty layout, grid kolekcji z tytułami, minimalna nawigacja.
@@ -33,7 +33,14 @@ latoyarubyfrazier.com/artworks/ — biały czysty layout, grid kolekcji z tytuł
 ## Ważne
 - Zdjęcia NIGDY nie odwracają kolorów przy przełączniku trybu
 - Grid kolekcji: responsywny, 2 kolumny na mobile, 3 na desktop
-- Całość musi działać na Cloudflare Pages (static export lub edge)
 - Sanity projectId i dataset podawane przez env variables
 - SITE_PASSWORD w env — jeśli ustawiony, middleware wymusza basic auth na wszystkich stronach POZA /studio
 - Analytics: Cloudflare Web Analytics (włączane w dashboardzie Cloudflare, zero kodu, zero cookies)
+
+## Wdrażanie
+- Własny serwer: `next start` na porcie 3100 (`npm run start:prod`), bez static export i edge
+- systemd: usługa `monika-libera` (użytkownik `www-data`), wzór w `deploy/monika-libera.service`; env z `.env.production` na serwerze
+- Caddy: reverse proxy monikalibera.com → localhost:3100, wzór w `deploy/Caddyfile.example`
+- Kod na serwerze: `/home/deploy/apps/monika-libera`; wdrożenie to `deploy/deploy.sh` uruchamiany z konta `deploy` (pobiera master, buduje, restartuje usługę)
+- Konto `deploy` może bez hasła wykonać przez sudo wyłącznie `sudo /usr/bin/systemctl restart monika-libera`
+- Wdraża wyłącznie Marcin
